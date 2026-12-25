@@ -1,0 +1,3 @@
+/build/*.vvp
+*.vcd
+!build/sync_fifo.vcd

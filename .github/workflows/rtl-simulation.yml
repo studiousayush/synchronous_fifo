@@ -1,0 +1,29 @@
+name: RTL simulation
+
+on:
+  push:
+    paths:
+      - 'rtl/**'
+      - 'tb/**'
+      - 'docs/**'
+      - 'Makefile'
+      - '.github/workflows/rtl-simulation.yml'
+  pull_request:
+    paths:
+      - 'rtl/**'
+      - 'tb/**'
+      - 'docs/**'
+      - 'Makefile'
+      - '.github/workflows/rtl-simulation.yml'
+  workflow_dispatch:
+
+jobs:
+  simulate:
+    name: Run FIFO testbench
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Install Icarus Verilog
+        run: sudo apt-get update && sudo apt-get install -y iverilog
+      - name: Simulate synchronous FIFO
+        run: make sim
